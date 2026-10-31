@@ -10,7 +10,7 @@ jobs: 30
 executor: slurm
 slurm-no-account: true
 default-resources:
-  slurm_partition: "gold"
+  slurm_partition: "condo"
   runtime: 480
   mem_mb: 32000
-  slurm_extra: "--account=csd792 --qos=hcg-csd792"
+  slurm_extra: "--account=csd792 --qos=condo"
