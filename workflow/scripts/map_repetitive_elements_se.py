@@ -29,17 +29,20 @@ import re
 # ---------------------------------------------------------------------------
 # rRNA remapping tables (identical to Perl)
 # ---------------------------------------------------------------------------
+# Generic 45S family name: RNA45S (GRCh38 index) or rRNA_extra (hg19 index)
 RRNA_EXTRA = {
-    "RNA28S": "RNA45S",
-    "RNA18S": "RNA45S",
-    "RNA5-8S": "RNA45S",
-    "antisense_RNA28S": "antisense_RNA45S",
-    "antisense_RNA18S": "antisense_RNA45S",
-    "antisense_RNA5-8S": "antisense_RNA45S",
+    "RNA28S": ("RNA45S", "rRNA_extra"),
+    "RNA18S": ("RNA45S", "rRNA_extra"),
+    "RNA5-8S": ("RNA45S", "rRNA_extra"),
+    "antisense_RNA28S": ("antisense_RNA45S", "antisense_rRNA_extra"),
+    "antisense_RNA18S": ("antisense_RNA45S", "antisense_rRNA_extra"),
+    "antisense_RNA5-8S": ("antisense_RNA45S", "antisense_rRNA_extra"),
 }
 RRNA_EXTRA_REV = {
     "RNA45S": {"RNA28S", "RNA18S", "RNA5-8S"},
     "antisense_RNA45S": {"antisense_RNA28S", "antisense_RNA18S", "antisense_RNA5-8S"},
+    "rRNA_extra": {"RNA28S", "RNA18S", "RNA5-8S"},
+    "antisense_rRNA_extra": {"antisense_RNA28S", "antisense_RNA18S", "antisense_RNA5-8S"},
 }
 
 PRINT_BATCH = 10000
@@ -199,9 +202,9 @@ def process_alignment(
                     # Same or worse priority — keep new enst_full
                     rd["mult_ensts"][ensttype].append(mapped_enst_full)
 
-            elif ensttype in RRNA_EXTRA and RRNA_EXTRA[ensttype] in rd["R1"]:
+            elif ensttype in RRNA_EXTRA and any(g in rd["R1"] for g in RRNA_EXTRA[ensttype]):
                 # New is specific rRNA (RNA28S etc); old was generic rRNA45S — replace
-                old_label = RRNA_EXTRA[ensttype]
+                old_label = next(g for g in RRNA_EXTRA[ensttype] if g in rd["R1"])
                 del rd["R1"][old_label]
                 del rd["flags"][old_label]
                 del rd["master_enst"][old_label]
