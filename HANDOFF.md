@@ -1,7 +1,7 @@
 # Handoff — 2026-12-16
 
 ## Current state
-Branch `refdata-mouse-release` (off `snakemake-integration`). M-10 (`475.15`) done: mouse reference data
+Merged into `snakemake-integration` via PR #12. M-10 (`475.15`) done: mouse reference data
 (mm10, mm39) re-stamped `20260814`, regeneration script verified byte-for-byte, release tarballs built
 locally in `examples/inputs/release/` (not uploaded). Details: `docs/CHANGELOG-refdata-validation-2026-07-25.md` §13.
 
@@ -17,7 +17,6 @@ locally in `examples/inputs/release/` (not uploaded). Details: `docs/CHANGELOG-r
 - Upload tarballs to S3 next to the hg38 one — user said local only for now.
 - Bug: mm10 example YAML unrunnable; EV245 inputs archived into `eric_ifit_vsv_clips.tar.gz`.
 - `-v55`: no mm39 or mouse PE end-to-end run.
-- Merge this branch into `snakemake-integration`.
 
 ## Gotchas
 - Local uncommitted user changes (`profiles/tscc2_snakemake9/config.yaml`, `examples/CCT2_rep1.yaml`,
