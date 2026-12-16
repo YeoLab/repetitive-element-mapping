@@ -103,6 +103,13 @@ Each YAML job file must provide paths to:
 
 Reference data for hg38: [repeat-family-mapping-grch38.tar.gz](https://external-collaborator-data.s3-us-west-1.amazonaws.com/reference-data/repeat-family-mapping-grch38.tar.gz). Reference generation scripts and logic for new assemblies (mm10, mm39) are described in `prompts/generate_refdata.md`.
 
+Mouse (mm10, mm39) reference data, build stamp `20260814`, lives in `examples/inputs/{mm10,mm39}/` (gitignored).
+- Regenerate: `refdata/regenerate_mouse.sh <mm10|mm39> <outdir>` reproduces every artifact byte-for-byte.
+- Validate: `bin/python/refdata_generation/validate_refdata_set.py` (6 checks; both assemblies pass).
+- Package: `refdata/package_release.sh <mm10|mm39> <outdir>` writes `repeat-family-mapping-{grcm38,grcm39}.tar.gz` with `MANIFEST.md5` and `SOURCES.md5`.
+- Example jobs: `examples/repeat_mapping_SE_mm10.yaml`, `examples/repeat_mapping_SE_mm39.yaml` (template; no mm39 eCLIP exists yet).
+- Details: `docs/CHANGELOG-refdata-validation-2026-07-25.md` §13.
+
 ## Key Implementation Details
 
 ### Perl version sensitivity

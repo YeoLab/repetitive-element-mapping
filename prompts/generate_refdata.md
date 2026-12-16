@@ -77,3 +77,7 @@ Format your response as follows:
 2. When generated hg38 references pass 99% similarity checks to existing hg38 references
 3. When the references pass identical format checks
 4. When perl scripts pass compatibility checks
+##### Status (2026-12-16, `475.15` / M-10)
+Done for mm10 and mm39. Exact regeneration commands: `refdata/regenerate_mouse.sh <mm10|mm39> <outdir>`
+(reproduces every live artifact byte-for-byte). Packaging: `refdata/package_release.sh`. Results and
+validation status: `docs/CHANGELOG-refdata-validation-2026-07-25.md` §13.
