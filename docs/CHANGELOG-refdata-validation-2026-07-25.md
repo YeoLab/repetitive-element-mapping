@@ -660,3 +660,40 @@ This run predates that diagnosis and was executed locally instead, which is the 
 would rather not submit at all: `--cores 8 --use-conda --conda-prefix conda-env
 --resources mem_mb=32000`, ~28 min wall. The memory cap is required — `dedup` asks 32,000 `mem_mb`,
 so without it Snakemake runs eight of them at once on a 32 GB node.
+
+## 13. M-10 — mouse reference data release (2026-12-16, `475.15`)
+
+**Re-stamp.** Every mouse artifact was renamed `MASTER_FILELIST.20260811.*` → `MASTER_FILELIST.20260814.*`,
+the date of the final regeneration (`-9j2`, 2026-08-14), following the hg38 build-date convention. Contents
+are md5-identical across the rename (20 files). Superseded `.pre-*`, `.stale-*` and `20260514` files keep
+their names and are not part of the release.
+
+**Regeneration, verified by reproduction.** `refdata/regenerate_mouse.sh <mm10|mm39> <outdir>` runs the four
+generators in dependency order (parsed_ucsc → MASTER_FILELIST → bowtie2 index, UniqueGenomicElements). Run
+from scratch on 2026-12-16, it reproduced **all 12 artifacts byte-for-byte for both assemblies**, `.bt2`
+included (bowtie2 2.5.4 is deterministic here). RepBase source:
+`/tscc/projects/ps-yeolab4/genomes/RepBase18.05.fasta/species_specific/mus_musculus_repbase_u1_fixed_v2.fastq`
+(md5 `4f7c99e07a2bf29235774f7932963e41`); all 1,071 provenance-sidecar sha256s per assembly match it.
+
+**Final validation status** (`validate_refdata_set.py`, on the renamed files and again on the unpacked tarballs):
+
+| artifact | mm10 | mm39 |
+|---|---|---|
+| parsed_ucsc_tableformat | reproduced | reproduced |
+| MASTER_FILELIST | reproduced; A/B/D PASS | reproduced; A/B/D PASS |
+| bowtie2 index (+ provenance) | reproduced; A/C/F PASS; 5,544 seqs load | reproduced; A/C/F PASS; 5,760 seqs load |
+| UniqueGenomicElements | reproduced; B/E PASS | reproduced; B/E PASS |
+| overall | **6/6 PASS** | **6/6 PASS** |
+| end-to-end pipeline | PASS (M-9, SE) | **not run** (`-v55`) |
+
+**Release.** `refdata/package_release.sh <mm10|mm39> <outdir>` → `repeat-family-mapping-{grcm38,grcm39}.tar.gz`:
+the artifacts plus the uncompressed GENCODE GTF, `README.txt` (job-YAML reference block), `MANIFEST.md5`
+(14 shipped files) and `SOURCES.md5` (17 inputs, not shipped). Built locally, not uploaded:
+
+| tarball | size | md5 |
+|---|---|---|
+| repeat-family-mapping-grcm38.tar.gz | 100 MB | `39c0bafb14ae56e25a45d3056341b5f6` |
+| repeat-family-mapping-grcm39.tar.gz | 115 MB | `eae359e3ec5f97d3b17a6b382ed65d8d` |
+
+Location: `examples/inputs/release/` (gitignored). Example jobs: `examples/repeat_mapping_SE_mm10.yaml`
+(inputs since archived, see the open archived-EV245 bug) and `examples/repeat_mapping_SE_mm39.yaml` (template).

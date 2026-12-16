@@ -502,7 +502,7 @@ PYTHONPATH=bin/python/refdata_generation \
   --gtrnadb-fasta   examples/inputs/$A/downloaded/$A-tRNAs.fa \
   --gff3            examples/inputs/$A/downloaded/mmu.gff3 \
   --parsed-ucsc     examples/inputs/$A/gencode.vM##.annotation.gtf.parsed_ucsc_tableformat \
-  --master-filelist examples/inputs/$A/MASTER_FILELIST.20260811.*.list \
+  --master-filelist examples/inputs/$A/MASTER_FILELIST.20260814.*.list \
   --chrom-allowlist refdata/$A.chrom-allowlist.txt \
   --assembly $A --output examples/inputs/$A/UniqueGenomicElements.$A.bed
 ```

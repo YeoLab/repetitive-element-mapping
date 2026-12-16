@@ -1,0 +1,25 @@
+# mm39 (GRCm39, gencode vM38) single-end job TEMPLATE (475.15, M-10).
+#
+# The reference block is real and passes validate_refdata_set.py 6/6. The sample paths
+# are placeholders: no mm39-mapped mouse eCLIP exists in the lab tree yet (-v55), so this
+# config has never been run end to end. barcode/input BAMs must be the genome-mapped
+# (rmRep) BAMs from the upstream eCLIP pipeline run against GRCm39.
+dataset: mm39_example
+se_or_pe: SE
+output_dir: results/se_mm39
+
+reference:
+  bowtie2_db: examples/inputs/mm39/bowtie2_index
+  bowtie2_prefix: MASTER_FILELIST.20260814.wrepbaseandtRNA.fa.fixed.fa.UpdatedSimpleRepeat
+  file_list: examples/inputs/mm39/MASTER_FILELIST.20260814.wrepbaseandtRNA.enst2id.fixed.UpdatedSimpleRepeat.wmiRs.tsv
+  gencode_gtf: examples/inputs/mm39/downloaded/gencode.vM38.annotation.gtf
+  gencode_table_browser: examples/inputs/mm39/gencode.vM38.annotation.gtf.parsed_ucsc_tableformat
+  rep_mask_bed: examples/inputs/mm39/UniqueGenomicElements.mm39.bed
+
+barcode1:
+  r1: /path/to/IP.umi.r1.fqTrTr.sorted.fq.gz
+  bam: /path/to/IP.umi.r1.fq.genome-mappedSoSo.bam
+
+input:
+  r1: /path/to/INPUT.umi.r1.fqTrTr.sorted.fq.gz
+  bam: /path/to/INPUT.umi.r1.fq.genome-mappedSoSo.bam

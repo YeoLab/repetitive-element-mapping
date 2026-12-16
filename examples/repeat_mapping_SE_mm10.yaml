@@ -16,8 +16,8 @@ output_dir: results/se_mm10
 
 reference:
   bowtie2_db: examples/inputs/mm10/bowtie2_index
-  bowtie2_prefix: MASTER_FILELIST.20260811.wrepbaseandtRNA.fa.fixed.fa.UpdatedSimpleRepeat
-  file_list: examples/inputs/mm10/MASTER_FILELIST.20260811.wrepbaseandtRNA.enst2id.fixed.UpdatedSimpleRepeat.wmiRs.tsv
+  bowtie2_prefix: MASTER_FILELIST.20260814.wrepbaseandtRNA.fa.fixed.fa.UpdatedSimpleRepeat
+  file_list: examples/inputs/mm10/MASTER_FILELIST.20260814.wrepbaseandtRNA.enst2id.fixed.UpdatedSimpleRepeat.wmiRs.tsv
   gencode_gtf: examples/inputs/mm10/downloaded/gencode.vM23.annotation.gtf
   gencode_table_browser: examples/inputs/mm10/gencode.vM23.annotation.gtf.parsed_ucsc_tableformat
   rep_mask_bed: examples/inputs/mm10/UniqueGenomicElements.mm10.bed
