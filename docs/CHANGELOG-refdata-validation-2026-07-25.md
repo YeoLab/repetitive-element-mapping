@@ -715,4 +715,18 @@ Current filelist: `MASTER_FILELIST.20260814...wmiRs.tsv`, 11,582 rows
 
 The §8 result that validator checks B+E fail on the stale BED, and check D fails on the
 `.pre-475.11` filelist, cannot be rerun on mm10 any more. `tests/refdata_generation/test_validate_refdata_set.py`
-still pins each failure case with synthetic input. The mm39 copies of these three files are not touched.
+still pins each failure case with synthetic input.
+
+### mm39 (2026-12-21, #14)
+
+The same three mm39 copies in `examples/inputs/mm39/` were deleted for the same reasons.
+
+| Deleted file | Rows | md5 | Why it existed, and what changed going to the next version |
+|---|---|---|---|
+| `UniqueGenomicElements.mm39.bed.stale-20260514` | 7,240,160 | `2037e986bfaa1ff7298b97c362fc526b` | The 2026-05-14 BED, from before T-07. It held the trf simple-repeat track (1,641,003 `trf_dup` rows) and an unrestricted Gencode dump (278,326), and had zero tRNA and zero miRNA rows, because neither input existed before `475.6`. 1,916,058 col4 names did not resolve. Replaced by the `475.12` BED, rebuilt by `-9j2`: trf rows 0, unresolved names 0, 5,327,749 rows (`92c16530ac1314dc33066c6f1889bd2a`). |
+| `MASTER_FILELIST.20260811...wmiRs.tsv.pre-475.11` | 25,871 | `c4760b108cb74ee6080e50419c00a023` | Before M-5 (`475.11`, DROP_EXACT re-derived): the same RepBase snRNA double-count as mm10, plus a junk all-`NR` row. Next version: `U4B`, `U5B1` and `NR` rows dropped; +15 SNORD, +3 SCARNA, +2 SNORA, +1 each RNU5G/RNU4ATAC/RNU11/RNU12/MTRNR1/MTRNR2. |
+| `MASTER_FILELIST.20260811...wmiRs.tsv.pre-9j2` | 25,894 | `3e2efcfbb8805a165acbad6ac84e8fc4` | Before `-9j2` (§11). Next version: +10 U5 transcripts labelled `RNU5G`, +4 U17 labelled `SNORA`. Only additions. |
+
+Current mm39 filelist: `MASTER_FILELIST.20260814...wmiRs.tsv`, 25,908 rows
+(`c97a4c59063aaca335aa86669668cf2f`); `.list` is the same bytes. No `.stale` or `.pre-*`
+reference copies remain for either mouse assembly.
