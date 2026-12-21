@@ -697,3 +697,22 @@ the artifacts plus the uncompressed GENCODE GTF, `README.txt` (job-YAML referenc
 
 Location: `examples/inputs/release/` (gitignored). Example jobs: `examples/repeat_mapping_SE_mm10.yaml`
 (inputs since archived, see the open archived-EV245 bug) and `examples/repeat_mapping_SE_mm39.yaml` (template).
+
+## 14. Superseded mm10 copies deleted (2026-12-21, `-8ly`)
+
+Three superseded artifacts in `examples/inputs/mm10/` (gitignored) were deleted. Each was
+fully replaced by a later version; none is read by any code, config or test. md5s are kept
+here so the files can still be identified if a copy turns up elsewhere.
+
+| Deleted file | Rows | md5 | Why it existed, and what changed going to the next version |
+|---|---|---|---|
+| `UniqueGenomicElements.mm10.bed.stale-20260514` | 7,167,469 | `8772bb533e702d34baaaee669a7c1b28` | The 2026-05-14 BED, from before T-07. It held the trf simple-repeat track (1,687,263 rows) and an unrestricted Gencode dump (142,351), so 1,826,959 col4 names did not resolve in MASTER_FILELIST (they would be untyped peaks). Replaced by the `475.12` BED, rebuilt by `-9j2`: trf rows 0, unresolved names 0, 5,154,607 rows (`34fd80f6fa4839b2687725fe5e81ee63`). ROADMAP kept it "until M-8 passes"; M-8 closed 2026-08-12. |
+| `MASTER_FILELIST.20260811...wmiRs.tsv.pre-475.11` | 11,522 | `4e0cc910c71051a4e27f15cde360c0b3` | Before M-5 (`475.11`, DROP_EXACT re-derived). The mouse RepBase block's bare `U1 U2 U6 U7 U4B U5B1` records counted the same snRNAs a second time on top of Gencode `genelists.*` (fails validator check D). Next version: `U4B`/`U5B1` dropped; +34 SNORD, +5 SNORA, +5 SCARNA, +1 each RNU11/RNU12/RNU73/RNU5G. |
+| `MASTER_FILELIST.20260811...wmiRs.tsv.pre-9j2` | 11,568 | `9c5c9641271c98988b92806262dc795e` | Before `-9j2` (§11, repName ambiguity decided per assembly). Next version: +10 U5 transcripts labelled `RNU5G`, +4 U17 labelled `SNORA`. Only additions. |
+
+Current filelist: `MASTER_FILELIST.20260814...wmiRs.tsv`, 11,582 rows
+(`e9766ac68a58699e80def18f06260d06`); `.list` is the same bytes.
+
+The §8 result that validator checks B+E fail on the stale BED, and check D fails on the
+`.pre-475.11` filelist, cannot be rerun on mm10 any more. `tests/refdata_generation/test_validate_refdata_set.py`
+still pins each failure case with synthetic input. The mm39 copies of these three files are not touched.

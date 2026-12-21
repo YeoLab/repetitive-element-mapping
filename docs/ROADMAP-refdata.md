@@ -487,7 +487,8 @@ MASTER_FILELIST — an unresolved name is an untyped peak. The superseded 2026-0
 score **1,826,959 unresolved rows (mm10)** and **1,916,058 (mm39)** on the same test, almost all
 of them the trf simple-repeat track they should never have carried (1,687,263 / 1,641,063 rows)
 plus the unrestricted Gencode dump (142,351 / 278,326). They are kept as
-`UniqueGenomicElements.{mm10,mm39}.bed.stale-20260514` until `M-8` passes.
+`UniqueGenomicElements.{mm10,mm39}.bed.stale-20260514` until `M-8` passes. (The mm10 copy was
+deleted 2026-12-21, `-8ly`; see changelog §14.)
 
 mm39's stale BED also had **zero** tRNA and zero miRNA rows — neither input existed before
 `475.6`.
