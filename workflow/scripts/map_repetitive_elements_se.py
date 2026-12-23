@@ -29,17 +29,20 @@ import re
 # ---------------------------------------------------------------------------
 # rRNA remapping tables (identical to Perl)
 # ---------------------------------------------------------------------------
+# Generic 45S family name: RNA45S (GRCh38 index) or rRNA_extra (hg19 index)
 RRNA_EXTRA = {
-    "RNA28S": "RNA45S",
-    "RNA18S": "RNA45S",
-    "RNA5-8S": "RNA45S",
-    "antisense_RNA28S": "antisense_RNA45S",
-    "antisense_RNA18S": "antisense_RNA45S",
-    "antisense_RNA5-8S": "antisense_RNA45S",
+    "RNA28S": ("RNA45S", "rRNA_extra"),
+    "RNA18S": ("RNA45S", "rRNA_extra"),
+    "RNA5-8S": ("RNA45S", "rRNA_extra"),
+    "antisense_RNA28S": ("antisense_RNA45S", "antisense_rRNA_extra"),
+    "antisense_RNA18S": ("antisense_RNA45S", "antisense_rRNA_extra"),
+    "antisense_RNA5-8S": ("antisense_RNA45S", "antisense_rRNA_extra"),
 }
 RRNA_EXTRA_REV = {
     "RNA45S": {"RNA28S", "RNA18S", "RNA5-8S"},
     "antisense_RNA45S": {"antisense_RNA28S", "antisense_RNA18S", "antisense_RNA5-8S"},
+    "rRNA_extra": {"RNA28S", "RNA18S", "RNA5-8S"},
+    "antisense_rRNA_extra": {"antisense_RNA28S", "antisense_RNA18S", "antisense_RNA5-8S"},
 }
 
 PRINT_BATCH = 10000
@@ -199,9 +202,9 @@ def process_alignment(
                     # Same or worse priority — keep new enst_full
                     rd["mult_ensts"][ensttype].append(mapped_enst_full)
 
-            elif ensttype in RRNA_EXTRA and RRNA_EXTRA[ensttype] in rd["R1"]:
+            elif ensttype in RRNA_EXTRA and any(g in rd["R1"] for g in RRNA_EXTRA[ensttype]):
                 # New is specific rRNA (RNA28S etc); old was generic rRNA45S — replace
-                old_label = RRNA_EXTRA[ensttype]
+                old_label = next(g for g in RRNA_EXTRA[ensttype] if g in rd["R1"])
                 del rd["R1"][old_label]
                 del rd["flags"][old_label]
                 del rd["master_enst"][old_label]
@@ -238,6 +241,26 @@ def process_alignment(
                 rd["master_enst"][ensttype] = mapped_enst_full
 
 
+def check_bowtie_exit(returncode, bowtie_out):
+    """Abort if bowtie2 failed.
+
+    Without this the pipe reader treats an immediate EOF as a successful run
+    with zero alignments, so a missing bowtie2 or an unreadable index yields an
+    empty rep.sam, a '.done' file and exit 0 -- surfacing much later as
+    '#READINFO RepFamilyReads 0 0' instead of an error.
+    """
+    if returncode == 0:
+        return
+    try:
+        with open(bowtie_out) as fh:
+            detail = fh.read().strip()
+    except OSError:
+        detail = "(no stderr captured)"
+    sys.exit(
+        f"bowtie2 failed with exit code {returncode}; see {bowtie_out}\n{detail}"
+    )
+
+
 def main():
     if len(sys.argv) != 5:
         print(
@@ -264,12 +287,13 @@ def main():
     )
     print(f"command {bowtie_cmd}", file=sys.stderr)
 
+    bowtie_err = open(bowtie_out, "w")
     proc = subprocess.Popen(
         ["stdbuf", "-oL", "bowtie2", "-q", "--sensitive", "-a",
          "-p", "3", "--no-mixed", "--reorder",
          "-x", bowtie_db, "-U", fastq_file1],
         stdout=subprocess.PIPE,
-        stderr=open(bowtie_out, "w"),
+        stderr=bowtie_err,
         text=True,
     )
 
@@ -338,7 +362,9 @@ def main():
         # Final flush
         print_output(read_hash, samout, multimapping_hash)
 
-    proc.wait()
+    returncode = proc.wait()
+    bowtie_err.close()
+    check_bowtie_exit(returncode, bowtie_out)
 
     with open(multimapping_out, "w") as mmout:
         for key in multimapping_hash:
