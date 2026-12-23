@@ -1,6 +1,6 @@
 printshellcmds: true
 notemp: true
-latency-wait: 60
+latency-wait: 300
 retries: 2
 use-conda: true
 conda-prefix: "conda-env"
